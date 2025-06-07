@@ -19,8 +19,9 @@ connectDB();
 app.use(cors({
     origin: function (origin, callback) {
         if (!origin) return callback(null, true);
-        if (origin.startsWith('http://localhost:') || 
-            origin.startsWith('chrome-extension://')) {
+        if (origin.startsWith('http://localhost:') ||
+            origin.startsWith('chrome-extension://') ||
+            origin === 'https://phishguard-ai.vercel.app') {  
             return callback(null, true);
         }
         return callback(null, false);
@@ -28,6 +29,7 @@ app.use(cors({
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
